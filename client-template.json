@@ -1,0 +1,44 @@
+{
+    "inbounds": [
+        {
+            "listen": "127.0.0.1",
+            "listen_port": 2080,
+            "tag": "mixed-in",
+            "type": "mixed"
+        }
+    ],
+    "log": {
+        "level": "info",
+        "timestamp": true
+    },
+    "outbounds": [
+        {
+            "flow": "xtls-rprx-vision",
+            "server": "<YOUR_SERVER_IP>",
+            "server_port": 443,
+            "tag": "proxy",
+            "tls": {
+                "enabled": true,
+                "reality": {
+                    "enabled": true,
+                    "public_key": "<PUBLIC_KEY_FROM_INSTALL_OUTPUT>",
+                    "short_id": "<SHORT_ID_FROM_INSTALL_OUTPUT>"
+                },
+                "server_name": "<SNI_DOMAIN>",
+                "utls": {
+                    "enabled": true,
+                    "fingerprint": "chrome"
+                }
+            },
+            "type": "vless",
+            "uuid": "<UUID_FROM_INSTALL_OUTPUT>"
+        },
+        {
+            "tag": "direct",
+            "type": "direct"
+        }
+    ],
+    "route": {
+        "final": "proxy"
+    }
+}
